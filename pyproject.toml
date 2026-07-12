@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hpfa"
+version = "0.1.0"
+description = "Data synthesis and evaluation code for Hypergraph-Based Paired Failure Attribution"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+  "networkx>=3.2,<4",
+  "openai>=1.40,<3",
+  "python-dotenv>=1.0,<2",
+  "tqdm>=4.66,<5",
+]
+
+[project.optional-dependencies]
+math = ["math-verify>=0.8,<1"]
+code = ["pytest>=8,<10"]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+hpfa-collect = "hpfa.synthesis.collect_pairs:main"
+hpfa-build-graphs = "hpfa.synthesis.build_hypergraphs:main"
+hpfa-localize = "hpfa.synthesis.localize:main"
+hpfa-build-training = "hpfa.synthesis.build_training_data:main"
+hpfa-eval = "hpfa.evaluation.run:main"
+hpfa-score = "hpfa.evaluation.score:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
